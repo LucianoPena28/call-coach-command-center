@@ -1,4 +1,14 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { DATA_MODE, wsUrl } from "./config";
 import { initialLiveState, reduceLive, type LiveState } from "./live-reducer";
 import { mockCallEvents } from "./mock";
@@ -36,7 +46,11 @@ function useUiStream(enabled: boolean, dispatch: (ev: UiStreamEvent) => void) {
       ws = new WebSocket(wsUrl("/ws/ui"));
       ws.onopen = () => setStatus("open");
       ws.onmessage = (e) => {
-        try { dispatch(JSON.parse(String(e.data)) as UiStreamEvent); } catch { /* ignore malformed frame */ }
+        try {
+          dispatch(JSON.parse(String(e.data)) as UiStreamEvent);
+        } catch {
+          /* ignore malformed frame */
+        }
       };
       ws.onclose = () => {
         setStatus("closed");
@@ -44,7 +58,11 @@ function useUiStream(enabled: boolean, dispatch: (ev: UiStreamEvent) => void) {
       };
     };
     connect();
-    return () => { stopped = true; clearTimeout(timer); ws?.close(); };
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      ws?.close();
+    };
   }, [enabled, dispatch]);
   return status;
 }
@@ -58,13 +76,17 @@ export function CoachProvider({ children }: { children: ReactNode }) {
   const setUi = useCallback((p: Partial<typeof ui>) => setUiState((s) => ({ ...s, ...p })), []);
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
-  const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const clearTimers = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
 
   const simulateCall = useCallback(() => {
     if (DATA_MODE !== "mock") return;
     clearTimers();
     const now = Date.now() / 1000;
-    for (const { at, ev } of mockCallEvents(now)) timers.current.push(setTimeout(() => dispatch(ev), at));
+    for (const { at, ev } of mockCallEvents(now))
+      timers.current.push(setTimeout(() => dispatch(ev), at));
   }, [dispatch]);
 
   const endSimulatedCall = useCallback(() => {
@@ -73,13 +95,26 @@ export function CoachProvider({ children }: { children: ReactNode }) {
   }, [dispatch]);
 
   const toggleCompanion = useCallback(() => {
-    if (DATA_MODE === "mock") dispatch({ type: "COMPANION_STATUS", connected: !live.companionConnected });
+    if (DATA_MODE === "mock")
+      dispatch({ type: "COMPANION_STATUS", connected: !live.companionConnected });
   }, [dispatch, live.companionConnected]);
 
   useEffect(() => () => clearTimers(), []);
 
   const value = useMemo(
-    () => ({ live, dispatch, wsStatus, mode: DATA_MODE, simulateCall, endSimulatedCall, toggleCompanion, chat, setChat, ui, setUi }),
+    () => ({
+      live,
+      dispatch,
+      wsStatus,
+      mode: DATA_MODE,
+      simulateCall,
+      endSimulatedCall,
+      toggleCompanion,
+      chat,
+      setChat,
+      ui,
+      setUi,
+    }),
     [live, dispatch, wsStatus, simulateCall, endSimulatedCall, toggleCompanion, chat, ui, setUi],
   );
   return <CoachContext.Provider value={value}>{children}</CoachContext.Provider>;

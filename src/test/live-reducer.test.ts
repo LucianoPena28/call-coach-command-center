@@ -28,7 +28,12 @@ describe("live stream reducer", () => {
   });
 
   it("clears the active call on CALL_END and records the result", () => {
-    const s = reduceLive(start, { type: "CALL_END", interaction_id: "abc", qa_score: 88, duration_sec: 910 });
+    const s = reduceLive(start, {
+      type: "CALL_END",
+      interaction_id: "abc",
+      qa_score: 88,
+      duration_sec: 910,
+    });
     expect(s.activeCall).toBeNull();
     expect(s.lastCallEnd?.qa_score).toBe(88);
   });

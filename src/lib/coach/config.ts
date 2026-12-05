@@ -7,7 +7,8 @@
 export const DATA_MODE: "live" | "mock" =
   import.meta.env["VITE_COACH_DATA_MODE"] === "live" ? "live" : "mock";
 
-export const API_BASE: string = (import.meta.env["VITE_COACH_API_BASE"] as string | undefined) ?? "";
+export const API_BASE: string =
+  (import.meta.env["VITE_COACH_API_BASE"] as string | undefined) ?? "";
 
 export const PACING_TARGET_SEC = 900;
 export const PACING_WARN_SEC = 720;

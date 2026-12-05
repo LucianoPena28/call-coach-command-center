@@ -1,6 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Activity, GraduationCap, LayoutDashboard, ClipboardCheck, Settings2, HeartPulse, MessageSquareText, MonitorDown } from "lucide-react";
+import {
+  Activity,
+  GraduationCap,
+  LayoutDashboard,
+  ClipboardCheck,
+  Settings2,
+  HeartPulse,
+  MessageSquareText,
+  MonitorDown,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { api } from "@/lib/coach/api";
 import { useCoach } from "@/lib/coach/store";
@@ -42,23 +51,49 @@ export function AppShell({ children }: { children: ReactNode }) {
           {nav.map((n) => {
             const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
             return (
-              <Link key={n.to} to={n.to} className={cn("group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground", active && "bg-sidebar-accent text-sidebar-foreground")}>
-                <span className={cn("absolute left-0 h-5 w-0.5 rounded-full bg-primary transition-all duration-300", active ? "opacity-100" : "opacity-0")} />
-                <n.icon className={cn("size-4 transition-colors", active ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} />
+              <Link
+                key={n.to}
+                to={n.to}
+                className={cn(
+                  "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground",
+                  active && "bg-sidebar-accent text-sidebar-foreground",
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute left-0 h-5 w-0.5 rounded-full bg-primary transition-all duration-300",
+                    active ? "opacity-100" : "opacity-0",
+                  )}
+                />
+                <n.icon
+                  className={cn(
+                    "size-4 transition-colors",
+                    active ? "text-primary" : "text-muted-foreground group-hover:text-foreground",
+                  )}
+                />
                 {n.label}
-                {n.to === "/" && call && <span className="ml-auto size-2 rounded-full bg-success text-success animate-pulse-ring" />}
+                {n.to === "/" && call && (
+                  <span className="ml-auto size-2 rounded-full bg-success text-success animate-pulse-ring" />
+                )}
               </Link>
             );
           })}
         </nav>
         <div className="space-y-2 p-3">
-          <button onClick={() => setUi({ tutorial: true })} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground">
+          <button
+            onClick={() => setUi({ tutorial: true })}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+          >
             <GraduationCap className="size-4" /> Tutorial
           </button>
           <div className="rounded-lg border border-sidebar-border bg-surface-1 p-3 text-xs">
             <div className="text-muted-foreground">Signed in as</div>
             <div className="truncate font-medium">{me.data?.username ?? "—"}</div>
-            {mode === "mock" && <div className="mt-2 inline-block rounded bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning">SAMPLE DATA</div>}
+            {mode === "mock" && (
+              <div className="mt-2 inline-block rounded bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning">
+                SAMPLE DATA
+              </div>
+            )}
           </div>
         </div>
       </aside>
@@ -68,38 +103,74 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-md">
           <div className="flex items-center gap-2 px-4 py-2.5 sm:px-6">
             <div className="flex items-center gap-2 lg:hidden">
-              <div className="grid size-8 place-items-center rounded-lg bg-linear-to-br from-primary to-primary-glow text-primary-foreground"><HeartPulse className="size-4" /></div>
+              <div className="grid size-8 place-items-center rounded-lg bg-linear-to-br from-primary to-primary-glow text-primary-foreground">
+                <HeartPulse className="size-4" />
+              </div>
               <span className="text-sm font-semibold">Call Coach</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <button onClick={() => !live.companionConnected && setUi({ installer: true })} className="rounded-full transition-transform hover:scale-[1.02]" aria-label="Companion status">
-                <StatusPill tone={live.companionConnected ? "success" : "danger"} pulse={live.companionConnected}>
+              <button
+                onClick={() => !live.companionConnected && setUi({ installer: true })}
+                className="rounded-full transition-transform hover:scale-[1.02]"
+                aria-label="Companion status"
+              >
+                <StatusPill
+                  tone={live.companionConnected ? "success" : "danger"}
+                  pulse={live.companionConnected}
+                >
                   <MonitorDown className="size-3.5 text-muted-foreground" />
-                  <span className="hidden sm:inline">Companion</span> {live.companionConnected ? "connected" : "offline"}
+                  <span className="hidden sm:inline">Companion</span>{" "}
+                  {live.companionConnected ? "connected" : "offline"}
                 </StatusPill>
               </button>
-              <StatusPill tone={call ? (call.muted ? "warning" : "success") : "idle"} pulse={!!call} className="hidden sm:inline-flex">
+              <StatusPill
+                tone={call ? (call.muted ? "warning" : "success") : "idle"}
+                pulse={!!call}
+                className="hidden sm:inline-flex"
+              >
                 {call ? (call.muted ? "Caller speaking" : "In call") : "Standby"}
               </StatusPill>
-              <button onClick={() => setUi({ copilot: true })} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary">
+              <button
+                onClick={() => setUi({ copilot: true })}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary"
+              >
                 <MessageSquareText className="size-3.5" /> Copilot
               </button>
-              <button onClick={() => setUi({ tutorial: true })} className="rounded-full border border-border bg-surface-2 p-1.5 lg:hidden" aria-label="Tutorial"><GraduationCap className="size-4" /></button>
+              <button
+                onClick={() => setUi({ tutorial: true })}
+                className="rounded-full border border-border bg-surface-2 p-1.5 lg:hidden"
+                aria-label="Tutorial"
+              >
+                <GraduationCap className="size-4" />
+              </button>
             </div>
           </div>
         </header>
 
-        <main key={pathname} className="animate-view-in mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6">
+        <main
+          key={pathname}
+          className="animate-view-in mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6"
+        >
           {children}
         </main>
       </div>
 
       {/* Bottom nav (mobile / tablet) */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid border-t border-border bg-sidebar/95 backdrop-blur-md lg:hidden" style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}>
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 grid border-t border-border bg-sidebar/95 backdrop-blur-md lg:hidden"
+        style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}
+      >
         {nav.map((n) => {
           const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
           return (
-            <Link key={n.to} to={n.to} className={cn("flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground transition-colors", active && "text-primary")}>
+            <Link
+              key={n.to}
+              to={n.to}
+              className={cn(
+                "flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground transition-colors",
+                active && "text-primary",
+              )}
+            >
               <n.icon className="size-5" />
               {n.short}
             </Link>

@@ -49,13 +49,19 @@ export function reduceLive(state: LiveState, msg: UiStreamEvent): LiveState {
       if (!state.activeCall) return state;
       return {
         ...state,
-        activeCall: { ...state.activeCall, transcript: [...state.activeCall.transcript, msg.entry] },
+        activeCall: {
+          ...state.activeCall,
+          transcript: [...state.activeCall.transcript, msg.entry],
+        },
         nudges: msg.nudges?.length ? [...msg.nudges, ...state.nudges].slice(0, 5) : state.nudges,
         stats: msg.stats ?? state.stats,
       };
     case "COACHING":
       if (!state.activeCall) return state;
-      return { ...state, activeCall: { ...state.activeCall, coaching: msg.coaching, checklist: msg.checklist } };
+      return {
+        ...state,
+        activeCall: { ...state.activeCall, coaching: msg.coaching, checklist: msg.checklist },
+      };
     case "CHECKLIST":
       if (!state.activeCall) return state;
       return { ...state, activeCall: { ...state.activeCall, checklist: msg.checklist } };
@@ -63,7 +69,11 @@ export function reduceLive(state: LiveState, msg: UiStreamEvent): LiveState {
       return {
         ...state,
         activeCall: null,
-        lastCallEnd: { interaction_id: msg.interaction_id, qa_score: msg.qa_score, duration_sec: msg.duration_sec },
+        lastCallEnd: {
+          interaction_id: msg.interaction_id,
+          qa_score: msg.qa_score,
+          duration_sec: msg.duration_sec,
+        },
       };
     default:
       return state;

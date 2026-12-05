@@ -11,9 +11,20 @@ interface PanelProps {
   delay?: number;
 }
 
-export function Panel({ title, icon, actions, className, bodyClassName, children, delay = 0 }: PanelProps) {
+export function Panel({
+  title,
+  icon,
+  actions,
+  className,
+  bodyClassName,
+  children,
+  delay = 0,
+}: PanelProps) {
   return (
-    <section className={cn("panel animate-rise-in flex min-w-0 flex-col", className)} style={{ animationDelay: `${delay}ms` }}>
+    <section
+      className={cn("panel animate-rise-in flex min-w-0 flex-col", className)}
+      style={{ animationDelay: `${delay}ms` }}
+    >
       {(title || actions) && (
         <header className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
