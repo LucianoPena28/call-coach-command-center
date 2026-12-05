@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- `src/lib/coach/types.ts` mirrors FRONTEND_INTEGRATION_CONTRACT.md v1.1; keep backend field names unchanged so the UI ports back cleanly.
+- All REST calls go through `src/lib/coach/api.ts` and all `/ws/ui` events through `reduceLive` in `live-reducer.ts`: one adapter seam for the existing backend.
+- `VITE_COACH_DATA_MODE=live` switches to the real backend; sample data is the default so the UI previews standalone.
+- Data is fetched in the browser with useQuery, not route loaders, because the backend uses same-origin cookie sessions that SSR can't send.
+- The theme is dark-first (`dark` class on `<html>`); colors are tokens in src/styles.css, and every animation is gated by prefers-reduced-motion.
