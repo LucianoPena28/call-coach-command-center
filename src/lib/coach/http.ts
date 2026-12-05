@@ -18,7 +18,9 @@ export async function http<T>(path: string, opts: RequestInit = {}): Promise<T> 
     headers: { ...(isForm ? {} : { "Content-Type": "application/json" }), ...(opts.headers ?? {}) },
   });
   if (!res.ok) throw new ApiError(res.status, await res.text());
-  return (await res.json()) as T;
+  if (res.status === 204) return undefined as T;
+  const body = await res.text();
+  return body ? (JSON.parse(body) as T) : (undefined as T);
 }
 
 export const json = (body: unknown): RequestInit => ({

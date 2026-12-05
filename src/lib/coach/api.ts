@@ -3,9 +3,15 @@
  * In mock mode the same signatures resolve sample data, so views never branch on mode.
  */
 import { DATA_MODE } from "./config";
-import { http, json } from "./http";
+import { ApiError, http, json } from "./http";
 import * as m from "./mock";
 import type {
+  AuthStage,
+  LoginResponse,
+  PasswordChangeResponse,
+  TotpSetup,
+  RecoveryResponse,
+  WebAuthnBegin,
   AdminUser,
   AgentChatResponse,
   AgenticReview,
@@ -30,6 +36,11 @@ import type {
 } from "./types";
 
 const mock = DATA_MODE === "mock";
+let mockSignedIn = true;
+let mockStage: AuthStage = "ready";
+export const setMockAuthStage = (stage: AuthStage) => {
+  if (mock) mockStage = stage;
+};
 const delay = <T>(v: T, ms = 280) =>
   new Promise<T>((r) => setTimeout(() => r(structuredClone(v)), ms));
 let mockEmptyDashboard = false;
@@ -50,9 +61,70 @@ export const api = {
       : http<HealthResponse>("/api/health"),
   me: () =>
     mock
-      ? delay<CurrentUser>({ username: "qa.lead", role: "admin" })
+      ? mockSignedIn && mockStage === "ready"
+        ? delay<CurrentUser>({ username: "qa.lead", role: "admin" })
+        : Promise.reject(new ApiError(401, "Not signed in"))
       : http<CurrentUser>("/api/auth/me"),
-  logout: () => (mock ? delay({}) : http("/api/auth/logout", { method: "POST" })),
+  logout: () => {
+    if (mock) {
+      mockSignedIn = false;
+      mockStage = "ready";
+      return delay({});
+    }
+    return http("/api/auth/logout", { method: "POST" });
+  },
+  login: (username: string, password: string) => {
+    if (mock) {
+      mockSignedIn = true;
+      return delay<LoginResponse>({
+        username: "qa.lead",
+        role: "admin",
+        must_change_password: mockStage === "pw_change",
+        mfa_enroll_required: mockStage === "mfa_enroll",
+        mfa_required: mockStage === "mfa_verify",
+      });
+    }
+    return http<LoginResponse>("/api/auth/login", json({ username, password }));
+  },
+  changePassword: (current_password: string, new_password: string) => {
+    if (mock) {
+      mockStage = "mfa_enroll";
+      return delay<PasswordChangeResponse>({ status: "ok", next: "mfa_enroll" });
+    }
+    return http<PasswordChangeResponse>(
+      "/api/auth/change-password",
+      json({ current_password, new_password }),
+    );
+  },
+  verifyMfa: (method_type: "totp" | "recovery", code: string) => {
+    if (mock) {
+      mockStage = "ready";
+      return delay({ status: "ok" });
+    }
+    return http("/api/mfa/verify", json({ method_type, code }));
+  },
+  setupTotp: () =>
+    mock
+      ? Promise.reject(new ApiError(503, "Authenticator setup requires the connected backend"))
+      : http<TotpSetup>("/api/mfa/totp/setup", { method: "POST" }),
+  confirmTotp: (secret: string, code: string) =>
+    mock ? delay({ status: "ok" }) : http("/api/mfa/totp/confirm", json({ secret, code })),
+  generateRecovery: () =>
+    mock
+      ? Promise.reject(new ApiError(503, "Recovery codes are issued only by the backend"))
+      : http<RecoveryResponse>("/api/mfa/recovery/generate", { method: "POST" }),
+  acknowledgeRecovery: () =>
+    mock ? delay({}) : http("/api/mfa/recovery/acknowledge", { method: "POST" }),
+  beginSecurityKey: (enroll: boolean) =>
+    http<WebAuthnBegin>(
+      enroll ? "/api/mfa/webauthn/register/begin" : "/api/mfa/webauthn/auth/begin",
+      { method: "POST" },
+    ),
+  finishSecurityKey: (enroll: boolean, credential_json: string) =>
+    http(
+      enroll ? "/api/mfa/webauthn/register/finish" : "/api/mfa/webauthn/auth/finish",
+      json({ label: "Physical security key", credential_json }),
+    ),
 
   dashboardLayout: () =>
     mock ? delay(m.mockLayout) : http<DashboardLayout>("/api/dashboard/layout"),
@@ -140,7 +212,16 @@ export const api = {
     mock ? delay(m.mockInstaller) : http<InstallerInfo>("/api/companion/installer/info"),
   installerDownloadUrl: "/api/companion/installer/download",
 
-  mfaStatus: () => (mock ? delay(m.mockMfa) : http<MfaStatus>("/api/mfa/status")),
+  mfaStatus: () =>
+    mock
+      ? !mockSignedIn
+        ? Promise.reject(new ApiError(401, "Not signed in"))
+        : delay<MfaStatus>({
+            ...m.mockMfa,
+            compliant: mockStage === "ready" || mockStage === "mfa_verify",
+            must_change_password: mockStage === "pw_change",
+          })
+      : http<MfaStatus>("/api/mfa/status"),
   adminUsers: () => (mock ? delay(m.mockUsers) : http<AdminUser[]>("/api/admin/users")),
   resetUserMfa: (username: string) => {
     if (mock) {

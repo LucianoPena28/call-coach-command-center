@@ -432,3 +432,60 @@
     top: 20px;
   }
 }
+
+/* One-line operational header; only phones use a second navigation row. */
+:root {
+  --workspace-header-height: 72px;
+}
+.header-line {
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 640px) minmax(200px, 1fr);
+}
+.header-account {
+  grid-column: 3;
+  grid-row: 1;
+}
+.header-line > .floating-navigation {
+  grid-column: 2;
+  grid-row: 1;
+}
+.workspace-layout {
+  height: calc(100dvh - var(--workspace-header-height) - 64px);
+}
+.brand-link,
+.workspace-header a,
+.workspace-header button {
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+.brand-link:hover {
+  transform: translateY(-1px);
+}
+.workspace-header nav a:hover,
+.workspace-header nav button:hover {
+  transform: translateY(-2px);
+}
+.workspace-header .floating-navigation:hover {
+  box-shadow: var(--shadow-float), var(--shadow-glow);
+}
+@media (max-width: 639px) {
+  :root {
+    --workspace-header-height: 128px;
+  }
+  .header-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .header-account {
+    grid-column: 2;
+  }
+  .header-line > .floating-navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .copilot-docked {
+    height: calc(100dvh - var(--workspace-header-height) - 108px);
+  }
+}

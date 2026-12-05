@@ -39,3 +39,7 @@ use the editor.
 - Walkthrough definitions and geometry helpers live in workspace-ui.ts; attach stable data-tour targets to real controls and keep route changes in the tutorial component so guidance never mutates live call data.
 - Dock Copilot alongside the workspace on desktop and stack it inline below desktop width; constrained workspaces stack Live/QA columns to avoid tool/content overlap.
 - Overflowing control rows use ArrowRow and long reading panels use PageViewport; shared geometry preserves all backend text and allows touch or keyboard/button navigation without manual vertical scrolling.
+- Browser session presentation is managed by SessionProvider using the existing cookie REST adapters; WorkspaceBoundary mounts protected views and the UI stream only after the backend reports ready, without introducing a new authentication backend.
+- Auth forms keep passwords/codes in uncontrolled fields and clear submissions; only backend-provided MFA setup material is displayed temporarily, with no generated preview secrets or credential persistence.
+- Pre-login guidance uses curated local product questions only, never the authenticated agent-chat endpoint; a public server assistant requires a separately specified contract before free-text input is enabled.
+- Login carousel assets are captured from sample-mode workspace views, stored as asset pointers, and autoplay pauses on engagement and reduced motion to avoid exposing real call data.

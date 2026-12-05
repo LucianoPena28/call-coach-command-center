@@ -16,6 +16,31 @@ export type WidgetId =
   | "vocal_delivery"
   | "agentic_advisor";
 
+export interface LoginResponse extends CurrentUser {
+  must_change_password?: boolean;
+  mfa_enroll_required?: boolean;
+  mfa_required?: boolean;
+  methods?: string[];
+}
+export interface PasswordChangeResponse {
+  status: string;
+  next: AuthStage;
+}
+export interface TotpSetup {
+  secret: string;
+  otpauth_uri: string;
+  qr_svg: string;
+}
+export interface RecoveryResponse {
+  id: string;
+  codes: string[];
+  enrolled_count: number;
+}
+export interface WebAuthnBegin {
+  options: Record<string, unknown>;
+  rp_id?: string;
+}
+
 export interface CurrentUser {
   username: string;
   role: Role;
@@ -149,6 +174,8 @@ export interface MfaMethod {
 }
 
 export interface MfaStatus {
+  enrolled_count?: number;
+  min_required?: number;
   methods: MfaMethod[];
   compliant?: boolean;
   must_change_password?: boolean;

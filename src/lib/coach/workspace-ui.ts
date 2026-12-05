@@ -5,6 +5,12 @@ export const toggleCopilotMode = (mode: CopilotMode): CopilotMode =>
 const WALKTHROUGH = [
   {
     route: "/",
+    target: "navigation",
+    title: "Your workspace navigation",
+    body: "Move between Agent Live, Dashboard, QA Review, and Administration from the floating tabs. Use the arrows when the row is wider than the screen.",
+  },
+  {
+    route: "/",
     target: "companion",
     title: "Companion connection",
     body: "Check the desktop companion connection before a call. When offline, open setup from this status indicator.",

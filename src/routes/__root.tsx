@@ -6,6 +6,8 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  Navigate,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -14,6 +16,10 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CoachProvider } from "@/lib/coach/store";
 import { AppShell } from "@/components/coach/shell/AppShell";
+import { SessionProvider, useSession } from "@/components/coach/auth/SessionProvider";
+import { ControlHints } from "@/components/coach/common/ControlHints";
+import { RequestError } from "@/components/coach/common/RequestState";
+import { Loader2 } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -135,13 +141,39 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CoachProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
+      <SessionProvider>
+        <WorkspaceBoundary />
+        <ControlHints />
         <Toaster />
-      </CoachProvider>
+      </SessionProvider>
     </QueryClientProvider>
+  );
+}
+
+/** Browser-session presentation gate only; the existing backend secures every endpoint. */
+function WorkspaceBoundary() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { session, loading, error, refresh } = useSession();
+  if (pathname === "/login") return <Outlet />;
+  if (loading)
+    return (
+      <div className="grid min-h-screen place-items-center" role="status">
+        <Loader2 className="size-6 animate-spin text-primary" />
+        <span className="sr-only">Checking account session</span>
+      </div>
+    );
+  if (error)
+    return (
+      <div className="mx-auto max-w-md p-6">
+        <RequestError label="the sign-in service" onRetry={() => void refresh()} />
+      </div>
+    );
+  if (session?.stage !== "ready") return <Navigate to="/login" replace />;
+  return (
+    <CoachProvider>
+      <AppShell>
+        <Outlet />
+      </AppShell>
+    </CoachProvider>
   );
 }

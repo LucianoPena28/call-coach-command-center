@@ -24,6 +24,7 @@ describe("workspace interaction rules", () => {
       "/",
       "/",
       "/",
+      "/",
       "/dashboard",
       "/qa",
     ]);
