@@ -98,9 +98,14 @@ function LiveView() {
         </div>
       )}
 
-      <CallHeader call={call} elapsed={elapsed} stats={live.stats} />
+      <div data-tour="pacing">
+        <CallHeader call={call} elapsed={elapsed} stats={live.stats} />
+      </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]">
+      <div
+        data-tour="live-workspace"
+        className="live-workspace-grid grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]"
+      >
         <Panel
           title="Live transcript"
           icon={<AudioLines className="size-4" />}

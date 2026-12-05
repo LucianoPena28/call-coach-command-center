@@ -124,7 +124,7 @@ function Dashboard() {
           <h1 className="text-xl font-semibold tracking-tight">Operations dashboard</h1>
           <p className="text-sm text-muted-foreground">Coaching outcomes across your team.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div data-tour="dashboard-controls" className="flex flex-wrap items-center gap-2">
           <div
             role="tablist"
             className="relative flex rounded-lg border border-border bg-surface-1 p-0.5"

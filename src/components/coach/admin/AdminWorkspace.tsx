@@ -92,7 +92,10 @@ export function AdminWorkspace() {
         if (next) setTab(next.id);
       }}
     >
-      <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border border-border/70 bg-surface-1 p-1">
+      <TabsList
+        data-tour="admin-tabs"
+        className="flex h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border border-border/70 bg-surface-1 p-1"
+      >
         {ADMIN_TABS.map((item) => (
           <TabsTrigger
             key={item.id}

@@ -35,3 +35,6 @@ use the editor.
 - `VITE_COACH_DATA_MODE=live` switches to the real backend; sample data is the default so the UI previews standalone.
 - Data is fetched in the browser with useQuery, not route loaders, because the backend uses same-origin cookie sessions that SSR can't send.
 - The theme is dark-first (`dark` class on `<html>`); colors are tokens in src/styles.css, and every animation is gated by prefers-reduced-motion.
+- Presentation-only Copilot mode lives in CoachProvider; keep its open flag and conversation shared across popup, docked, collapsed, and route transitions so no REST or WebSocket contract changes are needed.
+- Walkthrough definitions and geometry helpers live in workspace-ui.ts; attach stable data-tour targets to real controls and keep route changes in the tutorial component so guidance never mutates live call data.
+- Dock Copilot alongside the workspace on desktop and stack it inline below desktop width; constrained workspaces stack Live/QA columns to avoid tool/content overlap.

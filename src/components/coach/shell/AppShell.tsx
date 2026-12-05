@@ -7,10 +7,10 @@ import {
   ClipboardCheck,
   Settings2,
   HeartPulse,
-  MessageSquareText,
   MonitorDown,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { api } from "@/lib/coach/api";
 import { useCoach } from "@/lib/coach/store";
 import { cn } from "@/lib/utils";
@@ -28,17 +28,17 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { live, setUi, mode } = useCoach();
+  const { live, ui, setUi, mode } = useCoach();
   const me = useQuery({ queryKey: ["me"], queryFn: api.me });
   const isAdmin = me.data?.role === "admin" || me.data?.role === "superuser";
   const nav = NAV.filter((n) => !("admin" in n) || isAdmin);
   const call = live.activeCall;
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[216px_minmax(0,1fr)]">
       {/* Side rail (desktop) */}
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-sidebar-border bg-sidebar lg:flex">
-        <div className="flex items-center gap-2.5 px-5 py-5">
+      <aside className="sticky top-0 hidden h-screen flex-col px-3 py-4 lg:flex">
+        <div className="flex items-center gap-2.5 px-2 py-3">
           <div className="grid size-9 place-items-center rounded-lg bg-linear-to-br from-primary to-primary-glow text-primary-foreground shadow-[var(--shadow-glow)]">
             <HeartPulse className="size-5" />
           </div>
@@ -47,16 +47,21 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="text-[11px] text-muted-foreground">HIPAA · QA workspace</div>
           </div>
         </div>
-        <nav className="flex flex-1 flex-col gap-1 px-3">
+        <nav
+          aria-label="Workspace"
+          className="floating-navigation my-auto flex flex-col gap-1 rounded-lg border border-sidebar-border bg-sidebar/95 p-2"
+        >
           {nav.map((n) => {
             const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
             return (
               <Link
                 key={n.to}
                 to={n.to}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground",
-                  active && "bg-sidebar-accent text-sidebar-foreground",
+                  active &&
+                    "bg-sidebar-accent text-sidebar-foreground shadow-[var(--shadow-panel)]",
                 )}
               >
                 <span
@@ -78,14 +83,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
-        </nav>
-        <div className="space-y-2 p-3">
-          <button
+          <div className="my-1 border-t border-sidebar-border" />
+          <Button
+            variant="ghost"
             onClick={() => setUi({ tutorial: true })}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+            className="justify-start gap-3 px-3 text-sm text-muted-foreground"
           >
             <GraduationCap className="size-4" /> Tutorial
-          </button>
+          </Button>
+        </nav>
+        <div className="space-y-2 p-1">
           <div className="rounded-lg border border-sidebar-border bg-surface-1 p-3 text-xs">
             <div className="text-muted-foreground">Signed in as</div>
             <div className="truncate font-medium">{me.data?.username ?? "—"}</div>
@@ -98,7 +105,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-col pb-20 lg:pb-0">
+      <div className="flex min-w-0 flex-col pb-32 lg:pb-24">
         {/* Top bar */}
         <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-md">
           <div className="flex items-center gap-2 px-4 py-2.5 sm:px-6">
@@ -109,9 +116,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="text-sm font-semibold">Call Coach</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
-              <button
+              <Button
+                data-tour="companion"
+                variant="ghost"
                 onClick={() => !live.companionConnected && setUi({ installer: true })}
-                className="rounded-full transition-transform hover:scale-[1.02]"
+                className="h-auto rounded-full p-0 transition-transform hover:scale-[1.02]"
                 aria-label="Companion status"
               >
                 <StatusPill
@@ -122,7 +131,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <span className="hidden sm:inline">Companion</span>{" "}
                   {live.companionConnected ? "connected" : "offline"}
                 </StatusPill>
-              </button>
+              </Button>
               <StatusPill
                 tone={call ? (call.muted ? "warning" : "success") : "idle"}
                 pulse={!!call}
@@ -130,35 +139,43 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 {call ? (call.muted ? "Caller speaking" : "In call") : "Standby"}
               </StatusPill>
-              <button
-                onClick={() => setUi({ copilot: true })}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary"
-              >
-                <MessageSquareText className="size-3.5" /> Copilot
-              </button>
-              <button
+              <Button
+                variant="outline"
+                size="icon"
                 onClick={() => setUi({ tutorial: true })}
-                className="rounded-full border border-border bg-surface-2 p-1.5 lg:hidden"
+                className="size-8 rounded-full border border-border bg-surface-2 lg:hidden"
                 aria-label="Tutorial"
               >
                 <GraduationCap className="size-4" />
-              </button>
+              </Button>
             </div>
           </div>
         </header>
 
-        <main
-          key={pathname}
-          className="animate-view-in mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6"
+        <div
+          className={cn(
+            "workspace-layout min-w-0 flex-1",
+            ui.copilot && ui.copilotMode === "docked" && "workspace-docked",
+          )}
         >
-          {children}
-        </main>
+          <main
+            key={pathname}
+            className="animate-view-in mx-auto w-full min-w-0 max-w-[1600px] px-4 py-5 sm:px-6"
+          >
+            {children}
+          </main>
+          <CopilotDrawer />
+        </div>
       </div>
 
       {/* Bottom nav (mobile / tablet) */}
       <nav
+        aria-label="Mobile workspace"
         className="fixed inset-x-0 bottom-0 z-40 grid border-t border-border bg-sidebar/95 backdrop-blur-md lg:hidden"
-        style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))` }}
+        style={{
+          gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))`,
+          paddingBottom: "env(safe-area-inset-bottom)",
+        }}
       >
         {nav.map((n) => {
           const active = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
@@ -166,6 +183,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               key={n.to}
               to={n.to}
+              aria-current={active ? "page" : undefined}
               className={cn(
                 "flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground transition-colors",
                 active && "text-primary",
@@ -178,9 +196,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         })}
       </nav>
 
-      <TutorialDialog />
+      <TutorialDialog isAdmin={isAdmin} />
       <InstallerDialog />
-      <CopilotDrawer />
     </div>
   );
 }

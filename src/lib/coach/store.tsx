@@ -13,6 +13,7 @@ import { DATA_MODE, wsUrl } from "./config";
 import { initialLiveState, reduceLive, type LiveState } from "./live-reducer";
 import { mockCallEvents } from "./mock";
 import type { ChatMessage, UiStreamEvent } from "./types";
+import type { CopilotMode } from "./workspace-ui";
 
 type WsStatus = "idle" | "connecting" | "open" | "closed";
 
@@ -27,7 +28,7 @@ interface CoachContextValue {
   toggleCompanion: () => void;
   chat: ChatMessage[];
   setChat: React.Dispatch<React.SetStateAction<ChatMessage[]>>;
-  ui: { tutorial: boolean; installer: boolean; copilot: boolean };
+  ui: { tutorial: boolean; installer: boolean; copilot: boolean; copilotMode: CopilotMode };
   setUi: (patch: Partial<CoachContextValue["ui"]>) => void;
 }
 
@@ -72,7 +73,12 @@ export function CoachProvider({ children }: { children: ReactNode }) {
   const dispatch = useCallback((ev: UiStreamEvent) => rawDispatch(ev), []);
   const wsStatus = useUiStream(DATA_MODE === "live", dispatch);
   const [chat, setChat] = useState<ChatMessage[]>([]);
-  const [ui, setUiState] = useState({ tutorial: false, installer: false, copilot: false });
+  const [ui, setUiState] = useState<CoachContextValue["ui"]>({
+    tutorial: false,
+    installer: false,
+    copilot: false,
+    copilotMode: "popup",
+  });
   const setUi = useCallback((p: Partial<typeof ui>) => setUiState((s) => ({ ...s, ...p })), []);
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 

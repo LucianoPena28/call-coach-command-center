@@ -27,11 +27,11 @@ export function CallHeader({
   return (
     <section
       className={cn(
-        "panel animate-rise-in relative overflow-hidden p-5",
+        "call-header panel animate-rise-in relative overflow-hidden p-5",
         call && "shadow-[var(--shadow-glow)]",
       )}
     >
-      <div className="grid gap-6 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:items-center">
+      <div className="call-header-layout grid gap-6">
         <div>
           <div className="eyebrow flex items-center gap-1.5">
             <Timer className="size-3.5" /> Call timer · 15:00 target
@@ -103,7 +103,7 @@ export function CallHeader({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:w-[420px] xl:grid-cols-2">
+        <div className="call-header-metrics grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
           <Metric
             icon={<Gauge className="size-3.5" />}
             label="Words / min"

@@ -128,7 +128,9 @@
   --gradient-primary: linear-gradient(90deg, var(--primary), var(--primary-glow));
   --gradient-surface: linear-gradient(180deg, oklch(0.215 0.021 248), oklch(0.195 0.02 248));
   --shadow-panel: 0 1px 0 oklch(1 0 0 / 4%) inset, 0 12px 32px -18px oklch(0 0 0 / 70%);
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent), 0 10px 30px -12px color-mix(in oklab, var(--primary) 45%, transparent);
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 10px 30px -12px color-mix(in oklab, var(--primary) 45%, transparent);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -137,17 +139,28 @@
     border-color: var(--color-border);
   }
 
-  html { color-scheme: dark; }
+  html {
+    color-scheme: dark;
+  }
   body {
     background-color: var(--color-background);
-    background-image: radial-gradient(1200px 600px at 85% -10%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 60%);
+    background-image: radial-gradient(
+      1200px 600px at 85% -10%,
+      color-mix(in oklab, var(--primary) 7%, transparent),
+      transparent 60%
+    );
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: color-mix(in oklab, var(--primary) 35%, transparent); }
-  * { scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+  }
 }
 
 @utility panel {
@@ -171,33 +184,232 @@
 }
 
 /* ---------- Motion (all gated by prefers-reduced-motion below) ---------- */
-@keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 55%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
-@keyframes draw { from { stroke-dashoffset: var(--len, 1000); } to { stroke-dashoffset: 0; } }
-@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
 
-@utility animate-view-in { animation: view-in 260ms var(--ease-out) both; }
-@utility animate-rise-in { animation: rise-in 320ms var(--ease-out) both; }
-@utility animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
-@utility animate-draw { stroke-dasharray: var(--len, 1000); animation: draw 900ms var(--ease-out) both; }
-@utility animate-grow-x { transform-origin: left; animation: grow-x 700ms var(--ease-out) both; }
-@utility animate-grow-y { transform-origin: bottom; animation: grow-y 600ms var(--ease-out) both; }
-@utility animate-wave { animation: wave 900ms ease-in-out infinite; transform-origin: center; }
+@utility animate-view-in {
+  animation: view-in 260ms var(--ease-out) both;
+}
+@utility animate-rise-in {
+  animation: rise-in 320ms var(--ease-out) both;
+}
+@utility animate-pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@utility animate-draw {
+  stroke-dasharray: var(--len, 1000);
+  animation: draw 900ms var(--ease-out) both;
+}
+@utility animate-grow-x {
+  transform-origin: left;
+  animation: grow-x 700ms var(--ease-out) both;
+}
+@utility animate-grow-y {
+  transform-origin: bottom;
+  animation: grow-y 600ms var(--ease-out) both;
+}
+@utility animate-wave {
+  animation: wave 900ms ease-in-out infinite;
+  transform-origin: center;
+}
 @utility skeleton-shimmer {
-  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface-3) 50%,
+    var(--surface-2) 100%
+  );
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Floating workspace tools use the existing clinical surface palette. */
+:root {
+  --shadow-float: 0 16px 48px -12px oklch(0 0 0 / 65%), 0 1px 0 oklch(1 0 0 / 5%) inset;
+  --walkthrough-scrim: oklch(0.08 0.015 248 / 68%);
+}
+.floating-navigation {
+  box-shadow: var(--shadow-float);
+}
+.workspace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.copilot-launcher {
+  position: fixed;
+  right: 16px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  z-index: 45;
+  height: 40px;
+}
+.copilot-popup {
+  position: fixed;
+  right: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  width: min(400px, calc(100vw - 24px));
+  height: min(540px, calc(100dvh - 152px));
+  z-index: 45;
+  border-radius: 8px;
+  box-shadow: var(--shadow-float);
+}
+.copilot-docked {
+  order: -1;
+  margin: 16px;
+  height: min(440px, calc(100dvh - 164px));
+  border-radius: 8px;
+}
+.walkthrough-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+.walkthrough-blocker {
+  position: absolute;
+  inset: 0;
+  background: var(--walkthrough-scrim);
+}
+.walkthrough-layer:has(.walkthrough-spotlight) .walkthrough-blocker {
+  background: transparent;
+}
+.walkthrough-spotlight {
+  position: fixed;
+  pointer-events: none;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  box-shadow: 0 0 0 100vmax var(--walkthrough-scrim);
+  transition:
+    top 180ms var(--ease-out),
+    left 180ms var(--ease-out),
+    width 180ms var(--ease-out),
+    height 180ms var(--ease-out);
+}
+.walkthrough-popover {
+  position: fixed;
+  width: min(352px, calc(100vw - 24px));
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+  box-shadow: var(--shadow-float);
+  transition:
+    top 180ms var(--ease-out),
+    left 180ms var(--ease-out);
+}
+@media (min-width: 1024px) {
+  .copilot-launcher {
+    right: 24px;
+    bottom: 24px;
+  }
+  .copilot-popup {
+    right: 24px;
+    bottom: 24px;
+    height: min(560px, calc(100dvh - 100px));
+  }
+  .workspace-docked {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    transition: grid-template-columns 220ms var(--ease-out);
+  }
+  .copilot-docked {
+    position: sticky;
+    top: 72px;
+    order: 0;
+    margin: 20px 16px 0 0;
+    height: calc(100dvh - 100px);
+  }
+  .workspace-docked .live-workspace-grid,
+  .workspace-docked .qa-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.call-header {
+  container: call-header / inline-size;
+}
+@container call-header (min-width: 940px) {
+  .call-header-layout {
+    grid-template-columns: auto minmax(0, 1fr) 360px;
+    align-items: center;
+  }
+  .call-header-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
