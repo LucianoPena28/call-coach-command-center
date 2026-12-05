@@ -319,16 +319,16 @@
 .copilot-launcher {
   position: fixed;
   right: 16px;
-  bottom: calc(80px + env(safe-area-inset-bottom));
+  bottom: calc(20px + env(safe-area-inset-bottom));
   z-index: 45;
   height: 40px;
 }
 .copilot-popup {
   position: fixed;
   right: 12px;
-  bottom: calc(80px + env(safe-area-inset-bottom));
+  bottom: calc(20px + env(safe-area-inset-bottom));
   width: min(400px, calc(100vw - 24px));
-  height: min(540px, calc(100dvh - 152px));
+  height: min(540px, calc(100dvh - 164px));
   z-index: 45;
   border-radius: 8px;
   box-shadow: var(--shadow-float);
@@ -390,10 +390,10 @@
   }
   .copilot-docked {
     position: sticky;
-    top: 72px;
+    top: 132px;
     order: 0;
     margin: 20px 16px 0 0;
-    height: calc(100dvh - 100px);
+    height: calc(100dvh - 224px);
   }
   .workspace-docked .live-workspace-grid,
   .workspace-docked .qa-workspace-grid {
@@ -411,5 +411,24 @@
   }
   .call-header-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Reserve a tool strip so floating controls never obscure panel pagination. */
+.workspace-layout {
+  height: calc(100dvh - 184px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 24px;
+}
+.copilot-launcher {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+.copilot-popup {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .copilot-docked {
+    top: 20px;
   }
 }

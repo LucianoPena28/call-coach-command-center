@@ -15,6 +15,7 @@ import { api } from "@/lib/coach/api";
 import { useCoach } from "@/lib/coach/store";
 import { toggleCopilotMode } from "@/lib/coach/workspace-ui";
 import { Md } from "../common/Md";
+import { ArrowRow, PageViewport } from "../common/ArrowNavigation";
 import { cn } from "@/lib/utils";
 
 const QUICK = [
@@ -26,7 +27,6 @@ const QUICK = [
 export function CopilotDrawer() {
   const { ui, setUi, chat, setChat, live } = useCoach();
   const [text, setText] = useState("");
-  const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const send = useMutation({
@@ -55,13 +55,6 @@ export function CopilotDrawer() {
     setText("");
     send.mutate(m);
   };
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scroller.current?.scrollTo({
-      top: scroller.current.scrollHeight,
-      behavior: reduced ? "instant" : "smooth",
-    });
-  }, [chat.length, send.isPending, ui.copilot, ui.copilotMode]);
   useEffect(() => {
     if (!ui.copilot || ui.tutorial) return;
     input.current?.focus({ preventScroll: true });
@@ -134,57 +127,66 @@ export function CopilotDrawer() {
           <Minus />
         </Button>
       </div>
-      <div
-        ref={scroller}
-        role="log"
-        aria-label="Copilot conversation"
-        aria-live="polite"
-        aria-relevant="additions"
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3"
+      <PageViewport
+        label="Copilot messages"
+        follow
+        revision={chat.length}
+        className="min-h-0 flex-1 p-3"
+        contentClassName="space-y-3"
       >
-        {chat.length === 0 && (
-          <div className="flex h-full min-h-24 flex-col items-center justify-center gap-2 text-center">
-            <Bot className="size-7 text-primary" />
-            <p className="text-sm font-medium">Ready when you are</p>
-            <p className="text-xs text-muted-foreground">
-              Phrasing ideas · Knowledge base · Pacing
-            </p>
-          </div>
-        )}
-        {chat.map((m, i) => (
-          <div
-            key={i}
-            className={cn(
-              "animate-rise-in max-w-[94%] break-words rounded-lg px-3 py-2.5 text-sm",
-              m.role === "user"
-                ? "ml-auto bg-primary text-primary-foreground"
-                : "border border-border bg-surface-2",
-            )}
-          >
-            {m.role === "user" ? m.text : <Md text={m.text} />}
-          </div>
-        ))}
-        {send.isPending && (
-          <div role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" /> Thinking…
-          </div>
-        )}
-      </div>
-      <div className="shrink-0 border-t border-border p-3">
-        <div className="mb-2 flex flex-wrap gap-1">
-          {QUICK.map(([label, prompt]) => (
-            <Button
-              key={label}
-              variant="outline"
-              size="sm"
-              className="h-7 px-2 text-[11px]"
-              onClick={() => submit(prompt)}
-              disabled={send.isPending}
+        <div
+          role="log"
+          aria-label="Copilot conversation"
+          aria-live="polite"
+          aria-relevant="additions"
+          className="space-y-3"
+        >
+          {chat.length === 0 && (
+            <div className="flex h-full min-h-24 flex-col items-center justify-center gap-2 text-center">
+              <Bot className="size-7 text-primary" />
+              <p className="text-sm font-medium">Ready when you are</p>
+              <p className="text-xs text-muted-foreground">
+                Phrasing ideas · Knowledge base · Pacing
+              </p>
+            </div>
+          )}
+          {chat.map((m, i) => (
+            <div
+              key={i}
+              className={cn(
+                "animate-rise-in max-w-[94%] break-words rounded-lg px-3 py-2.5 text-sm",
+                m.role === "user"
+                  ? "ml-auto bg-primary text-primary-foreground"
+                  : "border border-border bg-surface-2",
+              )}
             >
-              {label}
-            </Button>
+              {m.role === "user" ? m.text : <Md text={m.text} />}
+            </div>
           ))}
+          {send.isPending && (
+            <div role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="size-3.5 animate-spin" /> Thinking…
+            </div>
+          )}
         </div>
+      </PageViewport>
+      <div className="shrink-0 border-t border-border p-3">
+        <ArrowRow label="Copilot prompts" className="mb-2">
+          <div className="flex w-max gap-1">
+            {QUICK.map(([label, prompt]) => (
+              <Button
+                key={label}
+                variant="outline"
+                size="sm"
+                className="h-7 px-2 text-[11px]"
+                onClick={() => submit(prompt)}
+                disabled={send.isPending}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        </ArrowRow>
         <form
           onSubmit={(e) => {
             e.preventDefault();

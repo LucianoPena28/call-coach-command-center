@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { AudioLines, BookOpenText, Bot, KeyRound, Network, ShieldCheck, Users } from "lucide-react";
+import { ArrowRow } from "@/components/coach/common/ArrowNavigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, SkeletonBlock } from "@/components/coach/common/EmptyState";
 import { RequestError } from "@/components/coach/common/RequestState";
@@ -92,22 +93,24 @@ export function AdminWorkspace() {
         if (next) setTab(next.id);
       }}
     >
-      <TabsList
-        data-tour="admin-tabs"
-        className="flex h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border border-border/70 bg-surface-1 p-1"
-      >
-        {ADMIN_TABS.map((item) => (
-          <TabsTrigger
-            key={item.id}
-            value={item.id}
-            className="shrink-0 gap-2 px-3 py-2 text-xs data-[state=active]:bg-surface-3 data-[state=active]:text-foreground"
-          >
-            <item.icon className="size-3.5" />
-            <span className="hidden md:inline">{item.label}</span>
-            <span className="md:hidden">{item.short}</span>
-          </TabsTrigger>
-        ))}
-      </TabsList>
+      <ArrowRow label="administration tabs">
+        <TabsList
+          data-tour="admin-tabs"
+          className="flex h-auto w-max min-w-full justify-start gap-1 rounded-xl border border-border/70 bg-surface-1 p-1"
+        >
+          {ADMIN_TABS.map((item) => (
+            <TabsTrigger
+              key={item.id}
+              value={item.id}
+              className="shrink-0 gap-2 px-3 py-2 text-xs data-[state=active]:bg-surface-3 data-[state=active]:text-foreground"
+            >
+              <item.icon className="size-3.5" />
+              <span className="hidden md:inline">{item.label}</span>
+              <span className="md:hidden">{item.short}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </ArrowRow>
       {ADMIN_TABS.map((item) => (
         <TabsContent key={item.id} value={item.id} className="mt-4 animate-view-in">
           <item.component />

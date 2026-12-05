@@ -10,6 +10,7 @@ import {
   Timer,
   AudioWaveform,
 } from "lucide-react";
+import { PageViewport } from "@/components/coach/common/ArrowNavigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EmptyState, SkeletonBlock } from "@/components/coach/common/EmptyState";
@@ -114,66 +115,73 @@ export function QaWorkspace() {
               }
             />
           ) : (
-            <ul className="flex max-h-[540px] flex-col gap-2 overflow-y-auto pr-1 lg:max-h-[calc(100vh-310px)]">
-              {callsQ.data.map((call, index) => {
-                const selected = call.interaction_id === selectedId;
-                return (
-                  <li
-                    key={call.interaction_id}
-                    className="animate-rise-in"
-                    style={{ animationDelay: `${Math.min(index * 35, 210)}ms` }}
-                  >
-                    <button
-                      onClick={() => selectCall(call.interaction_id)}
-                      aria-pressed={selected}
-                      className={cn(
-                        "group w-full rounded-lg border p-3 text-left transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40",
-                        selected
-                          ? "border-primary/50 bg-primary/10 shadow-[var(--shadow-glow)]"
-                          : "border-border/70 bg-surface-1",
-                      )}
+            <PageViewport
+              label="Interaction log"
+              revision={search}
+              className="h-[min(480px,32dvh)]"
+            >
+              <ul className="flex flex-col gap-2 pr-1">
+                {callsQ.data.map((call, index) => {
+                  const selected = call.interaction_id === selectedId;
+                  return (
+                    <li
+                      key={call.interaction_id}
+                      className="animate-rise-in"
+                      style={{ animationDelay: `${Math.min(index * 35, 210)}ms` }}
                     >
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={cn(
-                            "grid size-8 shrink-0 place-items-center rounded-md",
-                            selected
-                              ? "bg-primary/20 text-primary"
-                              : "bg-surface-2 text-muted-foreground group-hover:text-primary",
-                          )}
-                        >
-                          <AudioLines className="size-4" />
-                        </span>
-                        <span className="min-w-0 flex-1">
+                      <Button
+                        variant="ghost"
+                        onClick={() => selectCall(call.interaction_id)}
+                        aria-pressed={selected}
+                        className={cn(
+                          "group block h-auto w-full whitespace-normal rounded-lg border p-3 text-left transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40",
+                          selected
+                            ? "border-primary/50 bg-primary/10 shadow-[var(--shadow-glow)]"
+                            : "border-border/70 bg-surface-1",
+                        )}
+                      >
+                        <div className="flex items-center gap-3">
                           <span
-                            className="block truncate font-mono text-xs font-medium"
-                            title={call.interaction_id}
+                            className={cn(
+                              "grid size-8 shrink-0 place-items-center rounded-md",
+                              selected
+                                ? "bg-primary/20 text-primary"
+                                : "bg-surface-2 text-muted-foreground group-hover:text-primary",
+                            )}
                           >
-                            {call.interaction_id}
+                            <AudioLines className="size-4" />
                           </span>
-                          <span className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
-                            <span className="tabular">{fmtTime(call.duration_sec)}</span>
-                            <span>{call.filler_count} fillers</span>
+                          <span className="min-w-0 flex-1">
+                            <span
+                              className="block truncate font-mono text-xs font-medium"
+                              title={call.interaction_id}
+                            >
+                              {call.interaction_id}
+                            </span>
+                            <span className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
+                              <span className="tabular">{fmtTime(call.duration_sec)}</span>
+                              <span>{call.filler_count} fillers</span>
+                            </span>
                           </span>
-                        </span>
-                        <span
-                          className={cn(
-                            "tabular font-mono text-lg font-semibold",
-                            call.qa_score >= 85
-                              ? "text-success"
-                              : call.qa_score >= 70
-                                ? "text-warning"
-                                : "text-destructive",
-                          )}
-                        >
-                          {call.qa_score}
-                        </span>
-                      </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                          <span
+                            className={cn(
+                              "tabular font-mono text-lg font-semibold",
+                              call.qa_score >= 85
+                                ? "text-success"
+                                : call.qa_score >= 70
+                                  ? "text-warning"
+                                  : "text-destructive",
+                            )}
+                          >
+                            {call.qa_score}
+                          </span>
+                        </div>
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </PageViewport>
           )}
         </div>
       </Panel>

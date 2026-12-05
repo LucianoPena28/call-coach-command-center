@@ -98,7 +98,12 @@ function Walkthrough({ isAdmin }: { isAdmin: boolean }) {
         });
       }
       const rect = target?.getBoundingClientRect();
-      const top = Math.max(target?.closest("header") ? 8 : 64, rect?.top ?? 64);
+      const headerHeight =
+        document.querySelector(".workspace-header")?.getBoundingClientRect().bottom ?? 64;
+      const top = Math.max(
+        target?.closest(".workspace-header") ? 8 : headerHeight + 4,
+        rect?.top ?? headerHeight + 4,
+      );
       const bottom = Math.min(
         window.innerHeight - (window.innerWidth < 1024 ? 76 : 12),
         rect?.bottom ?? 64,

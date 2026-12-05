@@ -26,7 +26,7 @@ export function Panel({
       style={{ animationDelay: `${delay}ms` }}
     >
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border/70 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
             {icon && <span className="shrink-0 text-primary">{icon}</span>}
             <h2 className="truncate text-sm font-semibold tracking-tight">{title}</h2>

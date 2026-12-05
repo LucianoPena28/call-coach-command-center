@@ -38,3 +38,4 @@ use the editor.
 - Presentation-only Copilot mode lives in CoachProvider; keep its open flag and conversation shared across popup, docked, collapsed, and route transitions so no REST or WebSocket contract changes are needed.
 - Walkthrough definitions and geometry helpers live in workspace-ui.ts; attach stable data-tour targets to real controls and keep route changes in the tutorial component so guidance never mutates live call data.
 - Dock Copilot alongside the workspace on desktop and stack it inline below desktop width; constrained workspaces stack Live/QA columns to avoid tool/content overlap.
+- Overflowing control rows use ArrowRow and long reading panels use PageViewport; shared geometry preserves all backend text and allows touch or keyboard/button navigation without manual vertical scrolling.

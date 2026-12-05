@@ -7,8 +7,9 @@
 - [x] Commit the completed GUI work in clean increments and summarize contract mappings.
 
 ## v3 interaction pass
-- [ ] Float desktop navigation and preserve tablet/mobile navigation.
-- [ ] Add floating Copilot, popup/docked modes, and collapse controls without changing chat adapters.
-- [ ] Replace static Tutorial with route-aware spotlight walkthrough and role-aware steps.
-- [ ] Test helpers, lint, preview builds, and all requested browser/viewport/motion combinations.
-- [ ] Commit incremental versions and document frontend state and integration handoff.
+- [x] Replace the left menu with a top-center floating navigation widget (corrected placement).
+- [x] Add left/right arrow controls to overflowing tab/filter rows and page long lists, transcripts, and checklists without requiring scrolling.
+- [x] Add floating Copilot, popup/docked modes, and collapse controls without changing chat adapters.
+- [x] Replace static Tutorial with route-aware spotlight walkthrough and role-aware steps.
+- [x] Test helpers, lint, preview builds, and all requested browser/viewport/motion combinations.
+- [x] Commit incremental versions and document frontend state and integration handoff.

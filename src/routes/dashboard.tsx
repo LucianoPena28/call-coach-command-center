@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ArrowRow, PageViewport } from "@/components/coach/common/ArrowNavigation";
 import { Switch } from "@/components/ui/switch";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Panel } from "@/components/coach/common/Panel";
@@ -125,27 +126,29 @@ function Dashboard() {
           <p className="text-sm text-muted-foreground">Coaching outcomes across your team.</p>
         </div>
         <div data-tour="dashboard-controls" className="flex flex-wrap items-center gap-2">
-          <div
-            role="tablist"
-            className="relative flex rounded-lg border border-border bg-surface-1 p-0.5"
-          >
-            {RANGES.map(([k, l]) => (
-              <button
-                key={k}
-                role="tab"
-                aria-selected={range === k}
-                onClick={() => setRange(k)}
-                className={cn(
-                  "relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                  range === k
-                    ? "bg-surface-3 text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
+          <ArrowRow label="reporting periods" className="max-w-full">
+            <div
+              role="tablist"
+              className="relative flex rounded-lg border border-border bg-surface-1 p-0.5"
+            >
+              {RANGES.map(([k, l]) => (
+                <button
+                  key={k}
+                  role="tab"
+                  aria-selected={range === k}
+                  onClick={() => setRange(k)}
+                  className={cn(
+                    "relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                    range === k
+                      ? "bg-surface-3 text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+          </ArrowRow>
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
@@ -157,49 +160,51 @@ function Dashboard() {
                 <div className="text-sm font-semibold">Widgets</div>
                 <div className="text-xs text-muted-foreground">Toggle and reorder, then save.</div>
               </div>
-              <ul className="max-h-80 space-y-0.5 overflow-y-auto p-2">
-                {[
-                  ...(layout?.widgets ?? []),
-                  ...ALL_IDS.filter((x) => !layout?.widgets.includes(x)),
-                ].map((id) => {
-                  const on = !!layout?.widgets.includes(id);
-                  const W = WIDGETS[id];
-                  return (
-                    <li
-                      key={id}
-                      className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-surface-2"
-                    >
-                      <W.icon className="size-4 text-muted-foreground" />
-                      <span className={cn("flex-1 text-sm", !on && "text-muted-foreground")}>
-                        {W.label}
-                      </span>
-                      {on && (
-                        <>
-                          <button
-                            aria-label={`Move ${W.label} up`}
-                            onClick={() => move(id, -1)}
-                            className="rounded p-0.5 text-muted-foreground hover:text-foreground"
-                          >
-                            <ChevronUp className="size-4" />
-                          </button>
-                          <button
-                            aria-label={`Move ${W.label} down`}
-                            onClick={() => move(id, 1)}
-                            className="rounded p-0.5 text-muted-foreground hover:text-foreground"
-                          >
-                            <ChevronDown className="size-4" />
-                          </button>
-                        </>
-                      )}
-                      <Switch
-                        checked={on}
-                        onCheckedChange={(v) => toggle(id, v)}
-                        aria-label={W.label}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
+              <PageViewport label="Dashboard widgets" className="max-h-[min(320px,40dvh)] p-2">
+                <ul className="space-y-0.5">
+                  {[
+                    ...(layout?.widgets ?? []),
+                    ...ALL_IDS.filter((x) => !layout?.widgets.includes(x)),
+                  ].map((id) => {
+                    const on = !!layout?.widgets.includes(id);
+                    const W = WIDGETS[id];
+                    return (
+                      <li
+                        key={id}
+                        className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-surface-2"
+                      >
+                        <W.icon className="size-4 text-muted-foreground" />
+                        <span className={cn("flex-1 text-sm", !on && "text-muted-foreground")}>
+                          {W.label}
+                        </span>
+                        {on && (
+                          <>
+                            <button
+                              aria-label={`Move ${W.label} up`}
+                              onClick={() => move(id, -1)}
+                              className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+                            >
+                              <ChevronUp className="size-4" />
+                            </button>
+                            <button
+                              aria-label={`Move ${W.label} down`}
+                              onClick={() => move(id, 1)}
+                              className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+                            >
+                              <ChevronDown className="size-4" />
+                            </button>
+                          </>
+                        )}
+                        <Switch
+                          checked={on}
+                          onCheckedChange={(v) => toggle(id, v)}
+                          aria-label={W.label}
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </PageViewport>
               {mode === "mock" && (
                 <label className="flex items-center justify-between border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
                   Preview empty state{" "}
