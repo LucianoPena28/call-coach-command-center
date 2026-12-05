@@ -202,6 +202,17 @@ export interface ApiToken {
   scopes: string;
 }
 
+/** The contract does not prescribe user-audit field names; render returned fields generically. */
+export type UserAuditEntry = Record<string, unknown>;
+
+export interface ProviderTestResult {
+  status?: string;
+  reply?: string;
+  redacted_count?: number;
+  latency_ms?: number;
+  [key: string]: unknown;
+}
+
 export interface ChatMessage {
   role: "user" | "assistant";
   text: string;

@@ -1,18 +1,46 @@
 /** Sample data used only when DATA_MODE === "mock". Contains no real PHI. */
 import type {
-  AdminUser, AgenticReview, ApiToken, AuditLog, CallDetail, CallSummary, ChecklistItem,
-  DashboardLayout, DashboardMetrics, DatabaseHealth, InstallerInfo, KbEntry, MfaStatus,
-  NetworkInfo, Provider, TranscriptEntry, Triggers, UiStreamEvent,
+  AdminUser,
+  AgenticReview,
+  ApiToken,
+  AuditLog,
+  CallDetail,
+  CallSummary,
+  ChecklistItem,
+  DashboardLayout,
+  DashboardMetrics,
+  DatabaseHealth,
+  InstallerInfo,
+  KbEntry,
+  MfaStatus,
+  NetworkInfo,
+  Provider,
+  TranscriptEntry,
+  Triggers,
+  UiStreamEvent,
 } from "./types";
 
 export const mockLayout: DashboardLayout = {
   range: "7d",
-  widgets: ["summary_kpis", "pacing_chart", "qa_trend", "checklist_breakdown", "vocal_delivery", "agentic_advisor"],
+  widgets: [
+    "summary_kpis",
+    "pacing_chart",
+    "qa_trend",
+    "checklist_breakdown",
+    "vocal_delivery",
+    "agentic_advisor",
+  ],
 };
 
 const series = [
-  ["c-7f21a0", 82, 812], ["c-91be44", 76, 655], ["c-a03c19", 88, 921], ["c-b4410e", 91, 958],
-  ["c-c7e2d3", 79, 702], ["c-d19a7b", 85, 880], ["c-e552f0", 93, 1004], ["c-f0aa12", 87, 903],
+  ["c-7f21a0", 82, 812],
+  ["c-91be44", 76, 655],
+  ["c-a03c19", 88, 921],
+  ["c-b4410e", 91, 958],
+  ["c-c7e2d3", 79, 702],
+  ["c-d19a7b", 85, 880],
+  ["c-e552f0", 93, 1004],
+  ["c-f0aa12", 87, 903],
 ] as const;
 
 export const mockMetrics: DashboardMetrics = {
@@ -34,17 +62,42 @@ export const mockMetrics: DashboardMetrics = {
 };
 
 export const emptyMetrics: DashboardMetrics = {
-  total_calls: 0, avg_duration_sec: 0, avg_qa_score: null, avg_wpm: 0, avg_fillers: 0,
-  avg_talk_listen: 0, target_reached_count: 0, series: [], checklist_completion: [],
+  total_calls: 0,
+  avg_duration_sec: 0,
+  avg_qa_score: null,
+  avg_wpm: 0,
+  avg_fillers: 0,
+  avg_talk_listen: 0,
+  target_reached_count: 0,
+  series: [],
+  checklist_completion: [],
 };
 
 export const mockAgentic: AgenticReview = {
   recommendation:
     "**Adherence barrier exploration** is trailing other checklist items at 74%.\n- Consider adding a KB prompt on transportation and cost barriers.\n- Calls that reach 15:00 score 9 points higher on average.\n- Filler rate is steady; no coaching change needed.",
   automations: [
-    { id: "auto-kb", name: "Suggest KB prompts from low-scoring calls", description: "Drafts new prompts for admin review.", enabled: true, require_confirm: true },
-    { id: "auto-digest", name: "Weekly QA digest", description: "Summarises trends for supervisors every Monday.", enabled: false, require_confirm: true },
-    { id: "auto-pacing", name: "Adaptive pacing nudges", description: "Tunes the 12:00 warning per agent history.", enabled: true, require_confirm: false },
+    {
+      id: "auto-kb",
+      name: "Suggest KB prompts from low-scoring calls",
+      description: "Drafts new prompts for admin review.",
+      enabled: true,
+      require_confirm: true,
+    },
+    {
+      id: "auto-digest",
+      name: "Weekly QA digest",
+      description: "Summarises trends for supervisors every Monday.",
+      enabled: false,
+      require_confirm: true,
+    },
+    {
+      id: "auto-pacing",
+      name: "Adaptive pacing nudges",
+      description: "Tunes the 12:00 warning per agent history.",
+      enabled: true,
+      require_confirm: false,
+    },
   ],
 };
 
@@ -52,7 +105,7 @@ export const mockCalls: CallSummary[] = series.map(([id, qa, dur], i) => ({
   interaction_id: `${id}-${(4821 + i * 37).toString(16)}-2d9e-4b1a`,
   duration_sec: dur,
   qa_score: qa,
-  filler_count: (i * 3) % 7 + 1,
+  filler_count: ((i * 3) % 7) + 1,
 }));
 
 const script: Array<[number, string]> = [
@@ -68,7 +121,10 @@ const script: Array<[number, string]> = [
 
 export function mockTranscript(): TranscriptEntry[] {
   return script.map(([channel, text], i) => ({
-    ts: 6 + i * 21, channel, speaker: channel === 0 ? "Agent" : "Caller", text,
+    ts: 6 + i * 21,
+    channel,
+    speaker: channel === 0 ? "Agent" : "Caller",
+    text,
   }));
 }
 
@@ -92,27 +148,93 @@ export const mockUsers: AdminUser[] = [
 ];
 
 export const mockMfa: MfaStatus = {
-  methods: [{ label: "Security key", method_type: "webauthn" }, { label: "Authenticator app", method_type: "totp" }],
+  methods: [
+    { label: "Security key", method_type: "webauthn" },
+    { label: "Authenticator app", method_type: "totp" },
+  ],
 };
 
 export const mockProviders: Provider[] = [
-  { id: "ollama", name: "Ollama", model: "llama3.1:8b", icon: "", is_local: true },
-  { id: "anthropic", name: "Anthropic", model: "claude-sonnet", icon: "", is_local: false },
-  { id: "openai", name: "OpenAI", model: "gpt-4o-mini", icon: "", is_local: false },
-  { id: "groq", name: "Groq", model: "llama-3.1-70b", icon: "", is_local: false },
+  {
+    id: "ollama",
+    name: "Ollama",
+    model: "llama3.1:8b",
+    icon: "/provider-icons/ollama.svg",
+    is_local: true,
+  },
+  {
+    id: "anthropic",
+    name: "Anthropic",
+    model: "claude-sonnet",
+    icon: "/provider-icons/anthropic.svg",
+    is_local: false,
+  },
+  {
+    id: "openai",
+    name: "OpenAI",
+    model: "gpt-4o-mini",
+    icon: "/provider-icons/openai.svg",
+    is_local: false,
+  },
+  {
+    id: "groq",
+    name: "Groq",
+    model: "llama-3.1-70b",
+    icon: "/provider-icons/groq.svg",
+    is_local: false,
+  },
 ];
 
 export const mockAudit: AuditLog[] = [
-  { provider_id: "ollama", task_type: "live_coaching", target_host: "localhost", redacted_count: 0, status: "ok" },
-  { provider_id: "anthropic", task_type: "qa_scoring", target_host: "sandbox", redacted_count: 6, status: "ok" },
-  { provider_id: "openai", task_type: "summary", target_host: "sandbox", redacted_count: 3, status: "blocked" },
-  { provider_id: "ollama", task_type: "copilot_chat", target_host: "localhost", redacted_count: 0, status: "ok" },
+  {
+    provider_id: "ollama",
+    task_type: "live_coaching",
+    target_host: "localhost",
+    redacted_count: 0,
+    status: "ok",
+  },
+  {
+    provider_id: "anthropic",
+    task_type: "qa_scoring",
+    target_host: "sandbox",
+    redacted_count: 6,
+    status: "ok",
+  },
+  {
+    provider_id: "openai",
+    task_type: "summary",
+    target_host: "sandbox",
+    redacted_count: 3,
+    status: "blocked",
+  },
+  {
+    provider_id: "ollama",
+    task_type: "copilot_chat",
+    target_host: "localhost",
+    redacted_count: 0,
+    status: "ok",
+  },
 ];
 
 export const mockKb: KbEntry[] = [
-  { id: "kb1", title: "Transportation barriers", tags: "adherence,access", prompt: "What makes it hard to get to the pharmacy right now?" },
-  { id: "kb2", title: "Side effects", tags: "medication", prompt: "How has your body been responding since you started?" },
-  { id: "kb3", title: "Cost concerns", tags: "adherence,cost", prompt: "Has the cost of your medication changed how you take it?" },
+  {
+    id: "kb1",
+    title: "Transportation barriers",
+    tags: "adherence,access",
+    prompt: "What makes it hard to get to the pharmacy right now?",
+  },
+  {
+    id: "kb2",
+    title: "Side effects",
+    tags: "medication",
+    prompt: "How has your body been responding since you started?",
+  },
+  {
+    id: "kb3",
+    title: "Cost concerns",
+    tags: "adherence,cost",
+    prompt: "Has the cost of your medication changed how you take it?",
+  },
 ];
 
 export const mockTriggers: Triggers = {
@@ -147,7 +269,15 @@ const checklist: ChecklistItem[] = [
 /** Scripted /ws/ui event sequence for the demo "Simulate test call" button. */
 export function mockCallEvents(now: number): Array<{ at: number; ev: UiStreamEvent }> {
   const out: Array<{ at: number; ev: UiStreamEvent }> = [
-    { at: 0, ev: { type: "CALL_START", interaction_id: "demo-" + Math.floor(now).toString(16), started_at: now - 610, checklist } },
+    {
+      at: 0,
+      ev: {
+        type: "CALL_START",
+        interaction_id: "demo-" + Math.floor(now).toString(16),
+        started_at: now - 610,
+        checklist,
+      },
+    },
   ];
   script.forEach(([channel, text], i) => {
     const at = 1200 + i * 2200;
@@ -158,8 +288,14 @@ export function mockCallEvents(now: number): Array<{ at: number; ev: UiStreamEve
       ev: {
         type: "TRANSCRIPT",
         entry: { ts: 610 + i * 12, channel, speaker: channel === 0 ? "Agent" : "Caller", text },
-        nudges: i === 4 ? ["Slow down slightly — 172 WPM"] : i === 6 ? ["Nice open-ended question"] : [],
-        stats: { avg_wpm: 140 + i * 4, filler_count: Math.floor(i / 3), talk_to_listen: 0.58 - i * 0.02, mute_sec: i * 9 },
+        nudges:
+          i === 4 ? ["Slow down slightly — 172 WPM"] : i === 6 ? ["Nice open-ended question"] : [],
+        stats: {
+          avg_wpm: 140 + i * 4,
+          filler_count: Math.floor(i / 3),
+          talk_to_listen: 0.58 - i * 0.02,
+          mute_sec: i * 9,
+        },
       },
     });
   });
@@ -167,7 +303,10 @@ export function mockCallEvents(now: number): Array<{ at: number; ev: UiStreamEve
     at: 5600,
     ev: {
       type: "COACHING",
-      coaching: { focus_topic: "Medication review", suggestion: "Ask how they take it day to day — timing, food, and missed doses." },
+      coaching: {
+        focus_topic: "Medication review",
+        suggestion: "Ask how they take it day to day — timing, food, and missed doses.",
+      },
       checklist: checklist.map((c) => (c.id === "id" ? { ...c, done: true } : c)),
     },
   });
@@ -175,8 +314,14 @@ export function mockCallEvents(now: number): Array<{ at: number; ev: UiStreamEve
     at: 14800,
     ev: {
       type: "COACHING",
-      coaching: { focus_topic: "Adherence barrier: transport", suggestion: "Explore alternatives: mail-order refills or a 90-day supply. Ask what would feel easiest." },
-      checklist: checklist.map((c) => (c.id === "id" || c.id === "meds" ? { ...c, done: true } : c)),
+      coaching: {
+        focus_topic: "Adherence barrier: transport",
+        suggestion:
+          "Explore alternatives: mail-order refills or a 90-day supply. Ask what would feel easiest.",
+      },
+      checklist: checklist.map((c) =>
+        c.id === "id" || c.id === "meds" ? { ...c, done: true } : c,
+      ),
     },
   });
   return out;

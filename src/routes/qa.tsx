@@ -1,13 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EmptyState } from "@/components/coach/common/EmptyState";
+import { QaWorkspace } from "@/components/coach/qa/QaWorkspace";
 
 export const Route = createFileRoute("/qa")({
   head: () => ({
     meta: [
       { title: "QA Review · HIPAA Call Coach" },
-      { name: "description", content: "QA Review workspace." },
+      {
+        name: "description",
+        content:
+          "Search completed calls, review QA scorecards, server-redacted transcripts, and dual-channel recordings.",
+      },
       { property: "og:title", content: "QA Review · HIPAA Call Coach" },
-      { property: "og:description", content: "QA Review workspace." },
+      {
+        property: "og:description",
+        content:
+          "Search completed calls, review QA scorecards, server-redacted transcripts, and dual-channel recordings.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,9 +25,14 @@ export const Route = createFileRoute("/qa")({
 
 function Page() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-semibold tracking-tight">QA Review</h1>
-      <EmptyState title="Redesign in progress" hint="This view hasn't been redesigned yet." className="min-h-64" />
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-xl font-semibold tracking-tight">QA Review</h1>
+        <p className="text-sm text-muted-foreground">
+          Review call quality, redacted conversations, and recordings.
+        </p>
+      </div>
+      <QaWorkspace />
     </div>
   );
 }
