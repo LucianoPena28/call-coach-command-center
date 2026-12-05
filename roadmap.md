@@ -15,9 +15,9 @@
 - [x] Commit incremental versions and document frontend state and integration handoff.
 
 ## v4 header and account screens
-- [ ] Keep completed v3 interactions and compress desktop header to one line with centered tabs and account controls.
-- [ ] Add header hover motion, a home-linked logo, and hover/focus descriptions for buttons and fields.
-- [ ] Add login, password-change, MFA enrollment/verification UI and existing-backend REST adapters without implementing backend auth.
-- [ ] Add PHI/credential-free pre-login guidance and sample-only screenshot carousel.
-- [ ] Verify all views and account states in both browsers at requested sizes and motion preferences.
-- [ ] Commit increments and document backend auth and pre-login chat integration gaps.
+- [x] Keep completed v3 interactions and compress desktop header to one line with centered tabs and account controls.
+- [x] Add header hover motion, a home-linked logo, and hover/focus descriptions for buttons and fields.
+- [x] Add login, password-change, MFA enrollment/verification UI and existing-backend REST adapters without implementing backend auth.
+- [x] Add PHI/credential-free pre-login guidance and sample-only screenshot carousel.
+- [x] Verify all views and account states in both browsers at requested sizes and motion preferences.
+- [x] Commit increments and document backend auth and pre-login chat integration gaps.
